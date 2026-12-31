@@ -1,0 +1,369 @@
+/*
+ * Architectural full-bleed aerial hero.
+ * The drone photograph spans edge-to-edge while directional navy scrims keep the serif display
+ * typography legible without obscuring the roads, plots, garden, and Nagpur horizon.
+ */
+.hero {
+  position: relative;
+  min-height: min(100svh, 960px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  background-color: #0e2236;
+  color: #f8f6f1;
+}
+
+.mediaWrap,
+.follow,
+.push {
+  position: absolute;
+  inset: 0;
+}
+
+.mediaWrap {
+  inset: -8% -2%;
+}
+
+.push {
+  transform-origin: 50% 55%;
+}
+
+.push :global(img) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(8, 22, 36, 0.56) 0%, rgba(8, 22, 36, 0.08) 36%, rgba(8, 22, 36, 0.42) 68%, rgba(8, 22, 36, 0.9) 100%),
+    linear-gradient(90deg, rgba(8, 22, 36, 0.72) 0%, rgba(8, 22, 36, 0.28) 52%, rgba(8, 22, 36, 0.08) 100%);
+}
+
+/* Location annotation pinned directly onto the aerial plotted layout */
+.annotation {
+  position: absolute;
+  z-index: 2;
+  right: clamp(20px, 6vw, 96px);
+  top: clamp(96px, 23svh, 230px);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.pin {
+  position: relative;
+  margin-top: 8px;
+  width: 14px;
+  height: 14px;
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+
+.pinDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #c2a36b;
+  border: 1.5px solid #f8f6f1;
+}
+
+.pinPulse {
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  border: 1px solid rgba(194, 163, 107, 0.7);
+  animation: pulse 2.8s var(--calm) infinite;
+}
+
+.pinCard {
+  border-left: 1px solid rgba(248, 246, 241, 0.45);
+  background: rgba(8, 22, 36, 0.62);
+  padding: 8px 14px;
+  backdrop-filter: blur(4px);
+}
+
+.pinCoords {
+  display: block;
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #c2a36b;
+}
+
+.pinTitle {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-gilda), Georgia, serif;
+  font-size: 1.0625rem;
+  font-weight: 400;
+  color: #f8f6f1;
+  line-height: 1.25;
+}
+
+.pinSub {
+  display: block;
+  margin-top: 1px;
+  font-size: 0.75rem;
+  color: rgba(248, 246, 241, 0.78);
+}
+
+/* Main foreground composition */
+.content {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 28px 48px;
+  align-items: flex-end;
+  padding-top: calc(var(--bar) + 56px);
+  padding-bottom: clamp(40px, 6svh, 76px);
+}
+
+@media (min-width: 1024px) {
+  .content {
+    grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr);
+  }
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #c2a36b;
+}
+
+.eyebrowLine {
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+}
+
+.title {
+  margin-top: 16px;
+  color: #f8f6f1;
+  max-width: 13ch;
+}
+
+.title span {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.lead {
+  margin-top: clamp(14px, 2svh, 22px);
+  max-width: 34rem;
+  font-size: clamp(1.03125rem, 1.25vw, 1.2rem);
+  line-height: 1.6;
+  color: rgba(248, 246, 241, 0.88);
+}
+
+.actions {
+  margin-top: clamp(22px, 3svh, 34px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+
+.anchorLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 6px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: rgba(248, 246, 241, 0.92);
+  border-bottom: 1px solid rgba(194, 163, 107, 0.65);
+  transition: color 250ms var(--calm), border-color 250ms var(--calm);
+}
+
+.anchorLink:hover {
+  color: #c2a36b;
+  border-color: #c2a36b;
+}
+
+/* Right architectural ledger */
+.ledger {
+  border-top: 1px solid rgba(248, 246, 241, 0.25);
+  padding-top: 18px;
+}
+
+.ledgerGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 20px;
+}
+
+.ledgerGrid dt {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(248, 246, 241, 0.72);
+  white-space: nowrap;
+}
+
+.ledgerGrid dd {
+  margin-top: 4px;
+  font-family: var(--font-gilda), Georgia, serif;
+  font-size: clamp(1.125rem, 1.55vw, 1.55rem);
+  line-height: 1.15;
+  color: #f8f6f1;
+  white-space: nowrap;
+}
+
+/* Scroll cue */
+.scroll {
+  position: absolute;
+  z-index: 2;
+  bottom: 24px;
+  right: max(var(--gutter), calc((100vw - 1600px) / 2 + var(--gutter)));
+  display: none;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(248, 246, 241, 0.8);
+}
+
+.scroll i {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: 36px;
+  overflow: hidden;
+  background: rgba(248, 246, 241, 0.35);
+}
+
+.scroll i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #c2a36b;
+}
+
+@media (min-width: 1024px) {
+  .scroll {
+    display: flex;
+  }
+  .ledger {
+    margin-bottom: 34px;
+  }
+}
+
+@media (max-width: 899px) {
+  .hero {
+    min-height: 100svh;
+    justify-content: space-between;
+  }
+  .content {
+    gap: 18px;
+    padding-top: 14px;
+    padding-bottom: calc(82px + env(safe-area-inset-bottom));
+  }
+  .annotation {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    margin-top: calc(var(--bar) + 10px);
+    padding-inline: var(--gutter);
+  }
+  .title {
+    margin-top: 10px;
+    max-width: none;
+    font-size: clamp(2.35rem, 9.2vw, 3.1rem);
+  }
+  .title span {
+    display: block;
+  }
+  .lead {
+    margin-top: 10px;
+    font-size: 0.96875rem;
+    line-height: 1.5;
+  }
+  .actions {
+    margin-top: 16px;
+  }
+}
+
+/* Entrance choreography + subtle ambient aerial breath */
+:global(html.motion) .push {
+  animation: settle 2400ms var(--calm) both, aerial-drift 20s ease-in-out 2400ms infinite alternate;
+}
+@keyframes aerial-drift {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.04);
+  }
+}
+:global(html.motion) .eyebrow {
+  animation: fade 700ms ease-out 100ms both;
+}
+:global(html.motion) .title span {
+  animation: rise 750ms var(--calm) calc(160ms + var(--i) * 120ms) both;
+}
+:global(html.motion) .lead {
+  animation: fade 700ms ease-out 520ms both;
+}
+:global(html.motion) .actions {
+  animation: fade 700ms ease-out 650ms both;
+}
+:global(html.motion) .ledger,
+:global(html.motion) .annotation {
+  animation: fade 750ms ease-out 780ms both;
+}
+:global(html.motion) .scroll i::after {
+  animation: run 1800ms var(--calm) 1200ms infinite both;
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.06);
+  }
+}
+@keyframes rise {
+  from {
+    clip-path: inset(-0.1em -0.1em 100% -0.1em);
+    transform: translateY(0.45em);
+  }
+  to {
+    clip-path: inset(-0.1em -0.1em -0.3em -0.1em);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes run {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+@keyframes pulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}

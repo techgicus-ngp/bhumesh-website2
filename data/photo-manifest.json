@@ -1,0 +1,510 @@
+{
+ "/hero/anandam-elite-4-home.webp": {
+  "w": 2541,
+  "h": 2400,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000,
+   2541
+  ],
+  "color": "#a1947d"
+ },
+ "/hero/nagpur-plotted-aerial.webp": {
+  "w": 2000,
+  "h": 1074,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "color": "#887f58"
+ },
+ "/people/auditorium.webp": {
+  "w": 832,
+  "h": 600,
+  "widths": [
+   480,
+   832
+  ],
+  "color": "#735f57"
+ },
+ "/people/award-stage.webp": {
+  "w": 832,
+  "h": 600,
+  "widths": [
+   480,
+   832
+  ],
+  "color": "#9c6995"
+ },
+ "/people/backstage-family.webp": {
+  "w": 960,
+  "h": 1280,
+  "widths": [
+   480,
+   800,
+   960
+  ],
+  "color": "#695b4f"
+ },
+ "/people/backstage-group.webp": {
+  "w": 832,
+  "h": 600,
+  "widths": [
+   480,
+   832
+  ],
+  "color": "#664c3f"
+ },
+ "/people/backstage-guest.webp": {
+  "w": 960,
+  "h": 934,
+  "widths": [
+   480,
+   800,
+   960
+  ],
+  "color": "#524539"
+ },
+ "/people/company-event.webp": {
+  "w": 832,
+  "h": 600,
+  "widths": [
+   480,
+   832
+  ],
+  "color": "#5c5e60"
+ },
+ "/people/founder-portrait.webp": {
+  "w": 900,
+  "h": 1240,
+  "widths": [
+   480,
+   800,
+   900
+  ],
+  "color": "#8f7d78"
+ },
+ "/people/memento.webp": {
+  "w": 832,
+  "h": 600,
+  "widths": [
+   480,
+   832
+  ],
+  "color": "#8a837a"
+ },
+ "/people/naredco-award-2025.webp": {
+  "w": 832,
+  "h": 600,
+  "widths": [
+   480,
+   832
+  ],
+  "color": "#836461"
+ },
+ "/people/naredco-event.webp": {
+  "w": 1280,
+  "h": 853,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "color": "#a99386"
+ },
+ "/people/pride-of-land-2022.webp": {
+  "w": 1536,
+  "h": 1220,
+  "widths": [
+   480,
+   800,
+   1200,
+   1536
+  ],
+  "color": "#6d5a56"
+ },
+ "/people/team-on-stage.webp": {
+  "w": 2000,
+  "h": 1334,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "color": "#4a3f39"
+ },
+ "/people/wall-of-fame-2022.webp": {
+  "w": 2160,
+  "h": 1440,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2160
+  ],
+  "color": "#af9d8f"
+ },
+ "/projects/anandam-elite-4-shankarpur/layout-plan.webp": {
+  "w": 1074,
+  "h": 958,
+  "widths": [
+   480,
+   800,
+   1074
+  ],
+  "color": "#efeff1"
+ },
+ "/projects/anandam-elite-4-shankarpur/site-1.webp": {
+  "w": 1600,
+  "h": 1200,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "color": "#948f84"
+ },
+ "/projects/anandam-elite-4-shankarpur/site-2.webp": {
+  "w": 1600,
+  "h": 1200,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "color": "#948f7d"
+ },
+ "/projects/anandam-elite-4-shankarpur/site-3.webp": {
+  "w": 1600,
+  "h": 1200,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "color": "#988f7f"
+ },
+ "/projects/anandam-elite-4-shankarpur/site-4.webp": {
+  "w": 1600,
+  "h": 1200,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "color": "#93887d"
+ },
+ "/projects/anandam-elite-4-shankarpur/site-5.webp": {
+  "w": 1600,
+  "h": 1200,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "color": "#918878"
+ },
+ "/projects/anandam-elite-4-shankarpur/site-6.webp": {
+  "w": 1600,
+  "h": 1200,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "color": "#938c75"
+ },
+ "/projects/anandam-elite-9-10-dongargaon/layout-plan.webp": {
+  "w": 1800,
+  "h": 1273,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   1800
+  ],
+  "color": "#eeeded"
+ },
+ "/projects/anandam-elite-9-10-dongargaon/site-1.webp": {
+  "w": 1472,
+  "h": 900,
+  "widths": [
+   480,
+   800,
+   1200,
+   1472
+  ],
+  "color": "#939393"
+ },
+ "/projects/anandam-elite-9-10-dongargaon/site-2.webp": {
+  "w": 720,
+  "h": 1280,
+  "widths": [
+   480,
+   720
+  ],
+  "color": "#8d7f5d"
+ },
+ "/projects/anandam-elite-9-10-dongargaon/site-3.webp": {
+  "w": 720,
+  "h": 1280,
+  "widths": [
+   480,
+   720
+  ],
+  "color": "#695a45"
+ },
+ "/projects/anandam-elite-isasani/layout-plan.webp": {
+  "w": 542,
+  "h": 887,
+  "widths": [
+   480,
+   542
+  ],
+  "color": "#f2f2f2"
+ },
+ "/projects/anandam-elite-isasani/site-1.webp": {
+  "w": 1600,
+  "h": 658,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "color": "#7d7571"
+ },
+ "/projects/anandam-elite-isasani/site-2.webp": {
+  "w": 1600,
+  "h": 658,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "color": "#716b64"
+ },
+ "/projects/anandam-elite-isasani/site-3.webp": {
+  "w": 1600,
+  "h": 658,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "color": "#6c6864"
+ },
+ "/projects/anandam-elite-isasani/site-4.webp": {
+  "w": 1600,
+  "h": 799,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "color": "#53524f"
+ },
+ "/projects/gumgaon/layout-plan.webp": {
+  "w": 1131,
+  "h": 1600,
+  "widths": [
+   480,
+   800,
+   1131
+  ],
+  "color": "#c5c2ad"
+ },
+ "/projects/mohgaon/layout-plan.webp": {
+  "w": 1280,
+  "h": 828,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "color": "#abb5ae"
+ },
+ "/projects/mohgaon/site-1.webp": {
+  "w": 1280,
+  "h": 959,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "color": "#9e927c"
+ },
+ "/projects/mohgaon/site-2.webp": {
+  "w": 1280,
+  "h": 959,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "color": "#988f7d"
+ },
+ "/projects/mohgaon/site-3.webp": {
+  "w": 1280,
+  "h": 959,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "color": "#9b9682"
+ },
+ "/projects/mohgaon/site-4.webp": {
+  "w": 1280,
+  "h": 960,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "color": "#9b9485"
+ },
+ "/projects/mohgaon/site-5.webp": {
+  "w": 1280,
+  "h": 960,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "color": "#979896"
+ },
+ "/projects/nature-nest/view-amenity-area.webp": {
+  "w": 1057,
+  "h": 487,
+  "widths": [
+   480,
+   800,
+   1057
+  ],
+  "color": "#88896d"
+ },
+ "/projects/nature-nest/view-basketball-court.webp": {
+  "w": 800,
+  "h": 450,
+  "widths": [
+   480,
+   800
+  ],
+  "color": "#799390"
+ },
+ "/projects/nature-nest/view-entrance-gate.webp": {
+  "w": 1000,
+  "h": 600,
+  "widths": [
+   480,
+   800,
+   1000
+  ],
+  "color": "#939594"
+ },
+ "/projects/nature-nest/view-garden.webp": {
+  "w": 1000,
+  "h": 600,
+  "widths": [
+   480,
+   800,
+   1000
+  ],
+  "color": "#77785b"
+ },
+ "/projects/nature-nest/view-layout.webp": {
+  "w": 895,
+  "h": 600,
+  "widths": [
+   480,
+   800,
+   895
+  ],
+  "color": "#999b94"
+ },
+ "/projects/nature-nest/view-road-front.webp": {
+  "w": 1035,
+  "h": 463,
+  "widths": [
+   480,
+   800,
+   1035
+  ],
+  "color": "#99987a"
+ },
+ "/projects/sai-rachna-nagri/site-1.webp": {
+  "w": 1600,
+  "h": 1205,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "color": "#8a8275"
+ },
+ "/projects/sai-rachna-nagri/site-2.webp": {
+  "w": 1600,
+  "h": 1200,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "color": "#988b77"
+ },
+ "/projects/sai-rachna-nagri/site-3.webp": {
+  "w": 1600,
+  "h": 1205,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "color": "#8b8276"
+ },
+ "/projects/sai-rachna-nagri/site-4.webp": {
+  "w": 1600,
+  "h": 1205,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "color": "#888176"
+ },
+ "/projects/sai-rachna-nagri/site-5.webp": {
+  "w": 1600,
+  "h": 1200,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "color": "#988b74"
+ }
+}

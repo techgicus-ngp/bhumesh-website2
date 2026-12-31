@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* The rupee sign, in tiny files of its own, because neither typeface has it in its Latin set. */
+@font-face { font-family: 'Rupee Sans'; src: url('/fonts/rupee-sans.woff2') format('woff2'); font-weight: 200 800; font-display: swap; unicode-range: U+20B9; }
+@font-face { font-family: 'Rupee Serif'; src: url('/fonts/rupee-serif.woff2') format('woff2'); font-display: swap; unicode-range: U+20B9; }
+/* Marathi and Hindi. Downloaded only when a page uses them. */
+@font-face { font-family: 'Mukta'; src: url('/fonts/mukta-devanagari-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+@font-face { font-family: 'Mukta'; src: url('/fonts/mukta-devanagari-600-normal.woff2') format('woff2'); font-weight: 600; font-display: swap; unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+
+:root {
+  --gutter: clamp(20px, 5vw, 88px);
+  --section: clamp(60px, 6.6vw, 108px);
+  --bar: 68px;
+  --calm: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+@media (min-width: 1100px) { :root { --bar: 88px; } }
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; color-scheme: light; overflow-x: clip; }
+  body { @apply bg-ivory font-sans text-[1rem] leading-[1.7] text-charcoal antialiased lg:text-[1.0625rem]; overflow-x: clip; }
+  h1, h2, h3 { @apply font-display font-normal text-navy; text-wrap: balance; }
+  h1 { @apply text-h1; }
+  h2 { @apply text-h2; }
+  h3 { @apply text-h3; }
+  p, dd, figcaption, li { text-wrap: pretty; }
+  address { font-style: normal; }
+  [id] { scroll-margin-top: var(--bar); }
+  ::selection { background: #d9c6ab; color: #10263b; }
+  :focus-visible { outline: 2px solid #10263b; outline-offset: 3px; box-shadow: 0 0 0 3px #f8f6f1; }
+}
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-page px-gutter; }
+  /* Dark sections: headings and links follow the light text. */
+  .on-navy { @apply bg-navy text-ivory/85; }
+  .on-navy :is(h1, h2, h3) { @apply text-ivory; }
+
+  .btn {
+    @apply relative inline-flex min-h-[52px] items-center justify-center gap-2.5 overflow-hidden rounded px-7 text-center text-[1rem] font-semibold leading-tight;
+    transition: background-color 250ms var(--calm), color 250ms var(--calm), border-color 250ms var(--calm), transform 150ms var(--calm);
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-main { @apply bg-terracotta-deep text-white hover:bg-navy; }
+  .btn-line { @apply border border-current text-navy hover:border-navy hover:bg-navy hover:text-ivory; }
+  .btn-light { @apply bg-ivory text-navy hover:bg-sandstone; }
+  .btn-ghost { @apply border border-ivory/50 text-ivory hover:border-ivory hover:bg-ivory hover:text-navy; }
+  .on-navy .btn-main { @apply hover:bg-ivory hover:text-navy; }
+
+  /* A text link with a line that draws itself again on hover. */
+  .link { @apply font-semibold text-navy; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 3px; transition: background-size 350ms var(--calm); }
+  .link:hover { animation: link-draw 700ms var(--calm); }
+  .on-navy .link { @apply text-ivory; }
+  @keyframes link-draw { 0% { background-size: 100% 1px; background-position: 100% 100%; } 45% { background-size: 0 1px; background-position: 100% 100%; } 46% { background-size: 0 1px; background-position: 0 100%; } 100% { background-size: 100% 1px; background-position: 0 100%; } }
+
+  .caption { @apply text-small text-charcoal/75; }
+  .on-navy .caption { @apply text-ivory/70; }
+
+  /* Architectural eyebrow label & hairline divider system */
+  .eyebrow { @apply inline-flex items-center gap-3 text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-terracotta-deep; }
+  .eyebrow::before { content: ''; @apply h-px w-6 bg-current opacity-65; }
+  .on-navy .eyebrow { @apply text-gold; }
+  .tabular { font-variant-numeric: tabular-nums; }
+
+  /* Photo frames. The picture fills the frame with architectural curtain reveal, smooth zoom, and tonal polish on hover. */
+  .frame { @apply relative overflow-hidden bg-beige/60; }
+  .frame img { @apply h-full w-full object-cover; }
+  .frame-zoom img {
+    scale: 1;
+    transition: scale 950ms var(--calm), filter 750ms var(--calm);
+    will-change: scale;
+  }
+  a:hover .frame-zoom img,
+  button:hover .frame-zoom img,
+  .frame-zoom:hover img {
+    scale: 1.055;
+    filter: brightness(1.03) contrast(1.02);
+  }
+  .frame-zoom::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 35%, rgba(248, 246, 241, 0.16) 50%, transparent 65%);
+    transform: translateX(-120%);
+    transition: transform 950ms var(--calm);
+  }
+  a:hover .frame-zoom::after,
+  button:hover .frame-zoom::after,
+  .frame-zoom:hover::after {
+    transform: translateX(120%);
+  }
+
+  /* Form fields, shared by the visit form, the filters and the calculator. */
+  .field { @apply block; }
+  .field > span:first-child { @apply mb-1.5 flex items-baseline justify-between text-small font-semibold text-navy; }
+  .control {
+    @apply block h-[52px] w-full rounded border border-navy/40 bg-white px-4 text-[1rem] text-charcoal;
+    transition: border-color 200ms, box-shadow 200ms;
+  }
+  textarea.control { @apply h-auto py-3; }
+  select.control {
+    @apply pr-11;
+    -webkit-appearance: none;
+    appearance: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%2310263B' stroke-width='1.6'%3E%3Cpath d='M1 1.5l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+  }
+  .control:hover { @apply border-navy; }
+  .control:focus-visible { @apply border-navy outline-none; box-shadow: 0 0 0 1px #10263b, 0 0 0 4px rgba(16, 38, 59, 0.16); }
+  .control[aria-invalid] { @apply border-terracotta-deep; box-shadow: 0 0 0 1px #9a5439; }
+  .field em { @apply mt-1.5 block text-small not-italic text-terracotta-deep; }
+  .tick { @apply flex cursor-pointer items-start gap-3 text-small; }
+  .tick input { @apply mt-0.5 h-5 w-5 flex-none cursor-pointer; accent-color: #10263b; }
+
+  .slider { --p: 50%; @apply block h-11 w-full cursor-pointer appearance-none bg-transparent; }
+  .slider::-webkit-slider-runnable-track { height: 3px; background: linear-gradient(to right, #10263b var(--p), rgba(16, 38, 59, 0.22) var(--p)); }
+  .slider::-moz-range-track { height: 3px; background: linear-gradient(to right, #10263b var(--p), rgba(16, 38, 59, 0.22) var(--p)); }
+  .slider::-webkit-slider-thumb { appearance: none; width: 26px; height: 26px; margin-top: -11.5px; border-radius: 50%; background: #f8f6f1; border: 7px solid #10263b; transition: border-width 200ms var(--calm); }
+  .slider::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; box-sizing: border-box; background: #f8f6f1; border: 7px solid #10263b; transition: border-width 200ms var(--calm); }
+  .slider:active::-webkit-slider-thumb { border-width: 9px; }
+  .slider:active::-moz-range-thumb { border-width: 9px; }
+  .slider:focus-visible { outline: none; box-shadow: none; }
+  .slider:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgba(16, 38, 59, 0.28); }
+  .slider:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px rgba(16, 38, 59, 0.28); }
+
+  /* Opens and closes without measuring its content. */
+  .fold { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 450ms var(--calm), visibility 0s 450ms; }
+  .fold > * { min-height: 0; overflow: hidden; }
+  [data-open] > .fold { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 450ms var(--calm), visibility 0s; }
+}
+
+@layer components {
+  /* Plain text pages: privacy and terms. */
+  .prose-plain > * { @apply max-w-[44rem]; }
+  .prose-plain h2 { @apply mb-3 mt-12 text-h3; }
+  .prose-plain ul { @apply list-disc space-y-2 pl-5; }
+  .prose-plain a { @apply font-semibold text-navy underline decoration-1 underline-offset-4; }
+
+  /* Rows of photos that end on one line, see lib/justify.ts. */
+  .justified { --gap: clamp(14px, 1.7vw, 28px); }
+  @media (min-width: 768px) { .justified { display: flex; flex-wrap: wrap; gap: calc(var(--gap) * 1.5) var(--gap); } .justified > li { width: var(--w); } }
+
+  /* A row of photos to swipe sideways. */
+  .strip { @apply -mx-gutter flex snap-x snap-mandatory gap-5 overflow-x-auto px-gutter pb-4; scroll-padding-inline: var(--gutter); scrollbar-width: thin; scrollbar-color: rgba(16, 38, 59, 0.35) transparent; }
+  .strip > li { @apply w-[min(76vw,340px)] flex-none snap-start; }
+}
+@media (max-width: 767px) {
+  .snap-strip { display: flex; gap: 14px; margin-inline: calc(var(--gutter) * -1); padding: 0 var(--gutter) 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+  .snap-strip > li { width: 82vw; flex: none; scroll-snap-align: start; }
+  .snap-strip .frame { aspect-ratio: 4 / 5 !important; }
+}
+
+.lightbox::backdrop { background: #081624; }
+.lightbox[open] { animation: lightbox-in 320ms var(--calm); }
+.lightbox-photo { animation: lightbox-photo-in 480ms var(--calm); }
+@keyframes lightbox-in { from { opacity: 0; } }
+@keyframes lightbox-photo-in { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }

@@ -1,0 +1,85 @@
+/*
+ * Entrance motion. An element says what it is with data-reveal and MotionRoot adds data-in once, when it is on screen.
+ * Everything is visible without scripts and with "reduce motion" switched on, because html.motion is then missing.
+ *
+ *   heading  the lines of a heading rise from behind their own baseline
+ *   photo    the frame opens and the picture settles
+ *   fade     a quiet fade for groups that belong together
+ *   rule     a hairline draws from left to right
+ *
+ * data-arrive="heading" and data-arrive="photo" are for the top of a page. They run in CSS alone, so the first
+ * screen never waits for scripts.
+ *
+ * A clipped element keeps a sliver that is not cut away (and not visible), because the browser reports a fully
+ * clipped element as never on screen.
+ */
+html.motion [data-reveal='heading'] { opacity: 0; clip-path: inset(-0.1em -0.1em 97% -0.1em); transform: translateY(0.42em); transition: clip-path 700ms var(--calm), transform 700ms var(--calm), opacity 200ms; transition-delay: var(--d, 0ms); }
+html.motion [data-reveal='heading'][data-in] { opacity: 1; clip-path: inset(-0.1em -0.1em -0.3em -0.1em); transform: none; }
+
+html.motion [data-reveal='photo'] {
+  position: relative;
+  opacity: 0;
+  clip-path: inset(0 0 98% 0);
+  transition: clip-path 1050ms cubic-bezier(0.22, 0.61, 0.36, 1), opacity 200ms ease-out;
+  transition-delay: var(--d, 0ms);
+}
+html.motion [data-reveal='photo'][data-from='left'] { clip-path: inset(0 98% 0 0); }
+html.motion [data-reveal='photo'] img {
+  scale: 1.1;
+  transition: scale 1350ms var(--calm), filter 750ms var(--calm);
+  transition-delay: var(--d, 0ms), 0ms;
+}
+html.motion [data-reveal='photo']::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(14, 34, 54, 0.18), rgba(248, 246, 241, 0.08));
+  opacity: 1;
+  transition: opacity 850ms var(--calm);
+  transition-delay: calc(var(--d, 0ms) + 140ms);
+}
+html.motion [data-reveal='photo'][data-in] { opacity: 1; clip-path: inset(0); }
+html.motion [data-reveal='photo'][data-in] img { scale: 1; }
+html.motion [data-reveal='photo'][data-in]::before { opacity: 0; }
+html.motion a:hover [data-reveal='photo'][data-in].frame-zoom img,
+html.motion button:hover [data-reveal='photo'][data-in].frame-zoom img,
+html.motion [data-reveal='photo'][data-in].frame-zoom:hover img {
+  scale: 1.055;
+  transition-delay: 0ms;
+}
+
+html.motion [data-reveal='fade'] { opacity: 0; transition: opacity 700ms ease-out; transition-delay: var(--d, 0ms); }
+html.motion [data-reveal='fade'][data-in] { opacity: 1; }
+
+html.motion [data-reveal='rule'] { transform: scaleX(0); transform-origin: 0 50%; transition: transform 1000ms cubic-bezier(0.65, 0, 0.2, 1); transition-delay: var(--d, 0ms); }
+html.motion [data-reveal='rule'][data-in] { transform: none; }
+
+html.motion [data-arrive='heading'] { animation: arrive-heading 700ms var(--calm) 80ms both; }
+html.motion [data-arrive='photo'] img { animation: arrive-photo 1600ms var(--calm) both; }
+@keyframes arrive-heading { from { clip-path: inset(-0.1em -0.1em 97% -0.1em); transform: translateY(0.42em); } to { clip-path: inset(-0.1em -0.1em -0.3em -0.1em); transform: none; } }
+@keyframes arrive-photo { from { scale: 1.07; } }
+
+/* A change of page: the new page comes up gently from the ivory ground. The first page never waits. */
+html.motion .page-in { animation: page-in 650ms var(--calm) both; }
+@keyframes page-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* The marker that follows the mouse, see components/motion/Cursor.tsx. */
+.marker { position: fixed; inset: 0; z-index: 90; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity 250ms; }
+html[data-marker] .marker { opacity: 1; }
+.marker-dot { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: #b66c4e; box-shadow: 0 0 0 1.5px rgba(248, 246, 241, 0.95); transition: opacity 200ms; }
+.marker-dot[data-off] { opacity: 0; }
+.marker-ring { position: absolute; display: grid; place-items: center; }
+.marker-ring i { display: grid; width: 88px; height: 88px; place-items: center; border: 5px solid #b66c4e; border-radius: 50%; box-shadow: 0 0 0 3px rgba(248, 246, 241, 0.85); color: #fff; font: 600 0.9375rem/1.1 var(--font-manrope), sans-serif; text-align: center; transform: scale(0.4); transition: transform 400ms var(--calm), background-color 300ms, border-color 300ms, opacity 250ms; }
+.marker-ring span { opacity: 0; transition: opacity 150ms; }
+.marker-ring[data-state='open'] i { background: rgba(182, 108, 78, 0.16); transform: scale(0.66); }
+.marker-ring[data-state='off'] i { opacity: 0; }
+.marker-ring[data-state='word'] i { border-color: #9a5439; background: #9a5439; transform: none; }
+.marker-ring[data-state='word'] span { opacity: 1; transition-delay: 120ms; }
+.marker-ring[data-down] i { transform: scale(0.34); }
+.marker-ring[data-state='word'][data-down] i { transform: scale(0.88); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; transition-delay: 0ms !important; }
+}
